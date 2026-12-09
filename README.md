@@ -1,6 +1,6 @@
 # Postcode.eu AI Tools
 
-AI tools / MCP server for address validation via the Postcode.eu API. This package provides an MCP (Model Context Protocol) server using FastMCP, exposing tools for Dutch address lookup and international address validation. Can also be used as a library to integrate these tools as you see fit.
+AI tools / MCP server for address validation via the Postcode.eu API. This package provides an MCP (Model Context Protocol) server built with the official MCP Python SDK, exposing tools for Dutch address lookup and international address validation. It can also be used as a library to integrate these tools as you see fit.
 
 ## Usage
 

@@ -1,19 +1,22 @@
+import asyncio
+import json
 import os
 import re
-import json
 import time
-import importlib.metadata
-import asyncio
-from pydantic import Field
 from typing import Annotated, Any
-from postcode_eu_api_client import Client, PostcodeEuException
+
 from platformdirs import user_cache_dir
+from postcode_eu_api_client import Client, PostcodeEuException
+from pydantic import Field
+
+from ._version import PACKAGE_NAME, __version__
+
+SUPPORTED_COUNTRIES_CACHE_TTL = 86400  # One day, in seconds.
+
 
 class PostcodeEuTools:
     def __init__(self, api_key: str, api_secret: str):
-        package_name = 'postcode-eu-ai-tools'
-        version = importlib.metadata.version(package_name)
-        self._client: Client = Client(api_key, api_secret, f'{package_name}/{version}')
+        self._client: Client = Client(api_key, api_secret, f'{PACKAGE_NAME}/{__version__}')
 
     async def lookup_dutch_address(
         self,
@@ -90,28 +93,42 @@ class PostcodeEuTools:
         """
         List supported countries for which address validation is available.
         """
-        countries: dict[str, str] = {}
-        cache_dir = user_cache_dir(appname='postcode-eu-ai-tools', appauthor='Postcode.eu')
-        cache_file = os.path.join(cache_dir, 'supported-countries.json')
-        if os.path.exists(cache_file):
-            try:
-                with open(cache_file) as f:
-                    cache_data = json.load(f)
-
-                if time.time() - cache_data.get('timestamp', 0) < 86400:  # Cache for a day.
-                    countries = cache_data['countries']
-            except (json.JSONDecodeError, KeyError):
-                pass
+        countries = await asyncio.to_thread(self._read_supported_countries_cache)
 
         if not countries:
             response = await asyncio.to_thread(self._client.international_get_supported_countries)
             countries = {country['iso3']: country['name'] for country in response}
-            cache_data = {'timestamp': time.time(), 'countries': countries}
-            os.makedirs(cache_dir, exist_ok=True)
-            with open(cache_file, 'w') as f:
-                json.dump(cache_data, f)
+            await asyncio.to_thread(self._write_supported_countries_cache, countries)
 
         return countries
+
+    @staticmethod
+    def _supported_countries_cache_file() -> str:
+        cache_dir = user_cache_dir(appname=PACKAGE_NAME, appauthor='Postcode.eu')
+        return os.path.join(cache_dir, 'supported-countries.json')
+
+    @classmethod
+    def _read_supported_countries_cache(cls) -> dict[str, str]:
+        try:
+            with open(cls._supported_countries_cache_file()) as f:
+                cache_data = json.load(f)
+
+            if time.time() - cache_data.get('timestamp', 0) < SUPPORTED_COUNTRIES_CACHE_TTL:
+                return cache_data['countries']
+        except (OSError, json.JSONDecodeError, KeyError, AttributeError):
+            pass
+
+        return {}
+
+    @classmethod
+    def _write_supported_countries_cache(cls, countries: dict[str, str]) -> None:
+        cache_file = cls._supported_countries_cache_file()
+        try:
+            os.makedirs(os.path.dirname(cache_file), exist_ok=True)
+            with open(cache_file, 'w') as f:
+                json.dump({'timestamp': time.time(), 'countries': countries}, f)
+        except OSError:
+            pass  # Caching is an optimization; a read-only cache dir shouldn't break the tool.
 
     async def is_supported_country(
         self,
@@ -120,7 +137,7 @@ class PostcodeEuTools:
             Field(
                 title='Country ISO3 code',
                 description='The ISO3 code of the country to check',
-                pattern='[a-zA-Z]{3}'
+                pattern='^[a-zA-Z]{3}$'
             )
         ]
     ) -> bool:
@@ -137,7 +154,7 @@ class PostcodeEuTools:
             Field(
                 title='Country',
                 description='Country ISO3 code',
-                pattern='[a-zA-Z]{3}'
+                pattern='^[a-zA-Z]{3}$'
             )
         ],
         postcode: Annotated[
@@ -190,10 +207,10 @@ class PostcodeEuTools:
 
         IMPORTANT: do not modify the returned address values.
         """
-        if not await self.is_supported_country(country):
-            return {'error': 'Country not supported'}
-
         try:
+            if not await self.is_supported_country(country):
+                return {'error': 'Country not supported'}
+
             response = await asyncio.to_thread(
                 self._client.validate, country, postcode, locality, street, building, region
             )
