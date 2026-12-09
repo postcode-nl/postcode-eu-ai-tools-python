@@ -1,0 +1,26 @@
+{
+  "street": "Postbus",
+  "streetNen": "Postbus",
+  "houseNumber": 1,
+  "houseNumberAddition": "",
+  "postcode": "1000AA",
+  "city": "Amsterdam",
+  "cityShort": "Amsterdam",
+  "cityId": "3594",
+  "municipality": "Amsterdam",
+  "municipalityShort": "Amsterdam",
+  "municipalityId": "0363",
+  "province": "Noord-Holland",
+  "rdX": null,
+  "rdY": null,
+  "latitude": null,
+  "longitude": null,
+  "bagNumberDesignationId": null,
+  "bagAddressableObjectId": null,
+  "addressType": "PO box",
+  "purposes": null,
+  "surfaceArea": null,
+  "houseNumberAdditions": [
+    ""
+  ]
+}

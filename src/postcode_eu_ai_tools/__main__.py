@@ -65,9 +65,11 @@ def main():
         )
         sys.exit(1)
 
-    postcode_eu_tools = PostcodeEuTools(*credentials)
+    create_server(PostcodeEuTools(*credentials)).run(transport='stdio')
 
-    mcp = MCPServer(
+
+def create_server(postcode_eu_tools: PostcodeEuTools) -> MCPServer:
+    return MCPServer(
         name='Postcode.eu address validation',
         version=__version__,
         instructions=(
@@ -88,8 +90,6 @@ def main():
         ],
         icons=[get_icon()],
     )
-
-    mcp.run(transport='stdio')
 
 
 if __name__ == '__main__':

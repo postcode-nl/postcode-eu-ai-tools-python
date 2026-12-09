@@ -62,6 +62,8 @@ class PostcodeEuTools:
 
         [house_number, addition] = house_number_match.groups()
         house_number = int(house_number)
+        # The addition includes any separating whitespace, e.g. " 101" for "1 101".
+        addition = addition.strip() if addition else None
 
         try:
             address = await asyncio.to_thread(
@@ -81,7 +83,7 @@ class PostcodeEuTools:
 
             # Provide only a few house number suggestions to keep the reply short.
             for value in address['houseNumberAdditions']:
-                house_number_suggestions.append(f'{house_number} {value}')
+                house_number_suggestions.append(f'{house_number} {value}'.rstrip())
 
         return {
             'address': address,

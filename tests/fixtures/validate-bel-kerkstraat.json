@@ -1,0 +1,75 @@
+{
+  "country": {
+    "name": "Belgium",
+    "iso3Code": "BEL",
+    "iso2Code": "BE"
+  },
+  "matches": [
+    {
+      "status": {
+        "grade": "A",
+        "validationLevel": "Street",
+        "isAmbiguous": false
+      },
+      "language": "nl-BE",
+      "address": {
+        "country": "Belgium",
+        "locality": "Antwerpen",
+        "street": "Kerkstraat",
+        "postcode": "2060",
+        "building": null,
+        "buildingNumber": null,
+        "buildingNumberAddition": null,
+        "region": null
+      },
+      "mailLines": [
+        "Kerkstraat",
+        "2060 Antwerpen"
+      ],
+      "streetLines": [
+        "Kerkstraat"
+      ],
+      "location": null,
+      "isPoBox": false,
+      "country": {
+        "name": "Belgium",
+        "iso3Code": "BEL",
+        "iso2Code": "BE"
+      },
+      "details": null
+    },
+    {
+      "status": {
+        "grade": "B",
+        "validationLevel": "Street",
+        "isAmbiguous": false
+      },
+      "language": "nl-BE",
+      "address": {
+        "country": "Belgium",
+        "locality": "Antwerpen",
+        "street": "Werkstraat",
+        "postcode": "2018",
+        "building": null,
+        "buildingNumber": null,
+        "buildingNumberAddition": null,
+        "region": null
+      },
+      "mailLines": [
+        "Werkstraat",
+        "2018 Antwerpen"
+      ],
+      "streetLines": [
+        "Werkstraat"
+      ],
+      "location": null,
+      "isPoBox": false,
+      "country": {
+        "name": "Belgium",
+        "iso3Code": "BEL",
+        "iso2Code": "BE"
+      },
+      "details": null
+    }
+  ]
+}

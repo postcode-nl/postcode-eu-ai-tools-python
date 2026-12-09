@@ -1,0 +1,61 @@
+{
+  "country": {
+    "name": "Norway",
+    "iso3Code": "NOR",
+    "iso2Code": "NO"
+  },
+  "matches": [
+    {
+      "status": {
+        "grade": "A",
+        "validationLevel": "Building",
+        "isAmbiguous": false
+      },
+      "language": "no-NO",
+      "address": {
+        "country": "Norway",
+        "locality": "Oslo",
+        "street": "Kirsten Flagstads plass",
+        "postcode": "0150",
+        "building": "1",
+        "buildingNumber": 1,
+        "buildingNumberAddition": null,
+        "region": null
+      },
+      "mailLines": [
+        "Kirsten Flagstads plass 1",
+        "0150 Oslo"
+      ],
+      "streetLines": [
+        "Kirsten Flagstads plass 1"
+      ],
+      "location": {
+        "latitude": 59.907777,
+        "longitude": 10.752058,
+        "precision": "Address"
+      },
+      "isPoBox": false,
+      "country": {
+        "name": "Norway",
+        "iso3Code": "NOR",
+        "iso2Code": "NO"
+      },
+      "details": {
+        "norBuilding": {
+          "number": 1,
+          "addition": null,
+          "validated": true
+        },
+        "norStreet": {
+          "name": "Kirsten Flagstads plass"
+        },
+        "norLocality": {
+          "name": "Oslo"
+        },
+        "norMunicipality": {
+          "name": "Oslo"
+        }
+      }
+    }
+  ]
+}
