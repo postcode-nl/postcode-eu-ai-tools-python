@@ -120,9 +120,12 @@ class PostcodeEuTools:
             with open(cls._supported_countries_cache_file()) as f:
                 cache_data = json.load(f)
 
-            if time.time() - cache_data.get('timestamp', 0) < SUPPORTED_COUNTRIES_CACHE_TTL:
-                return cache_data['countries']
-        except (OSError, json.JSONDecodeError, KeyError, AttributeError):
+            countries = cache_data['countries']
+            if (isinstance(countries, dict)
+                    and time.time() - cache_data.get('timestamp', 0) < SUPPORTED_COUNTRIES_CACHE_TTL):
+                return countries
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            # Any unreadable or unexpected cache content is a cache miss; the countries are fetched again.
             pass
 
         return {}

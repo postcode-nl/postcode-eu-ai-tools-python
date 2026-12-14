@@ -64,7 +64,17 @@ async def test_expired_cache_is_refreshed(client: Client, api: responses.Request
     assert await get_supported_countries(client) == SUPPORTED_COUNTRIES_BY_ISO3
 
 
-@pytest.mark.parametrize('content', ['not json', '{"timestamp": 1}', '[]', ''])
+@pytest.mark.parametrize(
+    'content',
+    [
+        'not json',
+        '',
+        '[]',
+        '{"timestamp": 1}',
+        '{"timestamp": "today", "countries": {"NLD": "Netherlands"}}',
+        '{"timestamp": 9999999999, "countries": ["NLD"]}',
+    ],
+)
 async def test_unusable_cache_is_ignored(
     client: Client, api: responses.RequestsMock, tmp_path: Path, content: str
 ):

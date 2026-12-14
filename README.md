@@ -132,7 +132,7 @@ User:
 >For which countries can you validate addresses?
 
 Assistant:
->Netherlands, Belgium, Germany, Luxembourg, Austria, Switzerland, France, United Kingdom, Spain, Denmark, Norway, Finland, Sweden.
+>Netherlands, Belgium, Germany, Luxembourg, Austria, Switzerland, France, United Kingdom, Spain, Denmark, Norway, Finland, Sweden, Italy.
 
 ### is_supported_country
 

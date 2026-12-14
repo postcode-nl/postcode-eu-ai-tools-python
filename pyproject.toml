@@ -3,6 +3,7 @@ name = "postcode-eu-ai-tools"
 version = "1.1.0"
 description = "AI tools / MCP server for address validation via the Postcode.eu API"
 license = "BSD-2-Clause"
+license-files = ["LICENSE"]
 readme = "README.md"
 authors = [
     { name = "Postcode.eu", email = "tech@postcode.eu" }
@@ -24,6 +25,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://www.postcode.eu/products/address-api"
+Repository = "https://github.com/postcode-nl/postcode-eu-ai-tools-python"
 Changelog = "https://github.com/postcode-nl/postcode-eu-ai-tools-python/releases"
 
 [project.scripts]
