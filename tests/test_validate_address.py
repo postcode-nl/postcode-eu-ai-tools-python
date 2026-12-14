@@ -118,23 +118,25 @@ async def test_country_code_is_case_insensitive(client: Client, api: responses.R
     assert result == validate_match()
 
 
-async def test_api_error_is_reported(client: Client, api: responses.RequestsMock):
+async def test_api_failure_is_reported_as_tool_error(client: Client, api: responses.RequestsMock):
     api.get(validate_url('BEL'), status=INVALID_CREDENTIALS['status'], body=INVALID_CREDENTIALS['body'])
 
-    result = await validate(client, **ADDRESS)
+    result = await client.call_tool('validate_address', ADDRESS)
 
-    assert 'Could not authenticate' in result['error']
+    assert result.is_error
+    assert 'Could not authenticate' in str(result.content)
 
 
-async def test_unreachable_api_is_reported_when_countries_are_not_cached(
+async def test_unreachable_api_is_reported_as_tool_error_when_countries_are_not_cached(
     client: Client, api: responses.RequestsMock, tmp_path: Path
 ):
     (tmp_path / 'cache' / 'supported-countries.json').unlink()
     api.get(SUPPORTED_COUNTRIES_URL, body=requests.ConnectionError('API unreachable'))
 
-    result = await validate(client, **ADDRESS)
+    result = await client.call_tool('validate_address', ADDRESS)
 
-    assert result['error'].startswith('Connection error')
+    assert result.is_error
+    assert 'Connection error' in str(result.content)
     assert [call.request.url for call in api.calls] == [SUPPORTED_COUNTRIES_URL]
 
 

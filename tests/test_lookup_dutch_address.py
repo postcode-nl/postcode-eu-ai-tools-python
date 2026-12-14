@@ -121,9 +121,10 @@ async def test_address_not_found_is_reported(client: Client, api: responses.Requ
     assert 'nothing could be found' in result['error']
 
 
-async def test_api_error_is_reported(client: Client, api: responses.RequestsMock):
+async def test_api_failure_is_reported_as_tool_error(client: Client, api: responses.RequestsMock):
     api.get(dutch_address_url('2012ES', 30), status=INVALID_CREDENTIALS['status'], body=INVALID_CREDENTIALS['body'])
 
-    result = await lookup(client, '2012ES', '30')
+    result = await client.call_tool('lookup_dutch_address', {'postcode': '2012ES', 'house_number_and_addition': '30'})
 
-    assert 'Could not authenticate' in result['error']
+    assert result.is_error
+    assert 'Could not authenticate' in str(result.content)

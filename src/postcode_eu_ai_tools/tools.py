@@ -6,12 +6,17 @@ import time
 from typing import Annotated, Any
 
 from platformdirs import user_cache_dir
-from postcode_eu_api_client import Client, PostcodeEuException
+from postcode_eu_api_client import BadRequestException, Client, InvalidPostcodeException, NotFoundException
 from pydantic import Field
 
 from ._version import PACKAGE_NAME, __version__
 
 SUPPORTED_COUNTRIES_CACHE_TTL = 86400  # One day, in seconds.
+
+# API errors caused by the address itself, returned as a normal result so the client can ask for better input.
+# Other API errors (authentication, rate limiting, connection problems) mean the tool failed: those propagate and
+# are reported as a tool error.
+ADDRESS_ERRORS = (InvalidPostcodeException, NotFoundException, BadRequestException)
 
 
 class PostcodeEuTools:
@@ -69,7 +74,7 @@ class PostcodeEuTools:
             address = await asyncio.to_thread(
                 self._client.dutch_address_by_postcode, postcode, house_number, addition
             )
-        except PostcodeEuException as e:
+        except ADDRESS_ERRORS as e:
             return {'error': str(e)}
 
         # Truncate additions, as this list can get long for some addresses.
@@ -216,7 +221,7 @@ class PostcodeEuTools:
             response = await asyncio.to_thread(
                 self._client.validate, country, postcode, locality, street, building, region
             )
-        except PostcodeEuException as e:
+        except ADDRESS_ERRORS as e:
             return {'error': str(e)}
 
         if len(response['matches']) == 0:
