@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
-      - run: uv run --frozen ruff check
+      - run: uv run --locked ruff check
 
   test:
     name: test (Python ${{ matrix.python }})
@@ -34,7 +34,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python }}
-      - run: uv run --frozen pytest
+      - run: uv run --locked pytest
 
   # Test the built wheel the way users get it: installed without uv.lock. "highest" is what `uvx` resolves today;
   # "lowest-direct" checks that the minimum versions in pyproject.toml still work.
